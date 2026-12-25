@@ -2,5 +2,5 @@
   "version": 2,
   "minAppBuild": 1,
   "overrides": {},
-  "prices": { "rooms": { "lookout": 250 } }
+  "prices": { "rooms": { "workshop": 60, "lookout": 200 } }
 }
