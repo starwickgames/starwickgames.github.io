@@ -8,6 +8,7 @@ The Rivetumble studio website (renamed from Starwick Games 2026-12-12), served f
 - `studio/index.html`: about the studio, and every contact link. `404.html`: shown for a missing page.
 - **Every page except the policy pages shares** the top bar, font, buttons and footer (`site/night.css`, `site/pages.css`). Only games that are public may appear here.
 - `shots/`, `art/`: 540×960 WebP copies of the store screenshots, the feature graphic, the home picture (`hero.webp`) and the town cut out of it (`town.webp`).
+- `favicon-48.png`, `favicon-192.png`: the browser tab icon, the rivet with a see-through background. `favicon.jpg`: the whole logo, used in the top bar and for iPhone home screens.
 - Font: Nunito, SIL Open Font License 1.1 (`site/OFL.txt`). The pictures and figures are Rivetumble's own.
 - `coalstride/privacy.html`: the privacy policy of Coalstride: Frost Engine (redesigned and moved here 2026-12-16). Google Play's "Privacy policy" field and the game's Settings point here.
 - **One policy page per game:** `<game>/privacy.html`, styled by the shared `policy.css`. Copy Coalstride's page and change every fact to what that game really does.
