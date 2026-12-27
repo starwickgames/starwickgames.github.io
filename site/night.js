@@ -1,4 +1,4 @@
-// ChatGPT's look as a scroll story: five full-screen painted scenes melt into each other while the rivet rolls on.
+// The scroll story: five full-screen painted scenes melt into each other while the rivet rolls on.
 // Nothing slides sideways, and all soft edges are baked into the pictures so slow graphics chips keep up.
 (() => {
   const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
@@ -44,7 +44,7 @@
     const f = Math.round((turns % 1) * 36) % 36;
     rivet.style.transform = `translate3d(${x}px,${y}px,0) scale(${size})`; rivet.classList.toggle('idle', !rolling);
     ball.style.transform = rolling ? `translateY(${-Math.abs(Math.sin(turns * Math.PI)) * 26}px)` : ''; ball.style.backgroundPosition = `${(f % 6) * 20}% ${Math.floor(f / 6) * 20}%`;
-    words.forEach((w, k) => { const o = k === LAST ? smooth(s, k - 0.3, k - 0.12) : clamp((0.34 - Math.abs(s - k)) / 0.12); w.style.opacity = o; w.style.visibility = o > 0 ? 'visible' : 'hidden'; w.style.transform = `translateY(${wide ? -50 : 0}%) translateY(${(k - s) * 40}px)`; });
+    words.forEach((w, k) => { const o = k === LAST ? smooth(s, k - 0.3, k - 0.12) : clamp((0.34 - Math.abs(s - k)) / 0.12); w.style.opacity = o; w.style.transform = `translateY(${wide ? -50 : 0}%) translateY(${(k - s) * 40}px)`; });
     hint.style.opacity = clamp(1 - p * 6);
     if (here !== shown) { shown = here; jumps.forEach((a, k) => k === here ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')); }
   }
@@ -57,6 +57,8 @@
     if (p !== drawn) { drawn = p; draw(); }
   }
   jumps.forEach((a, k) => a.addEventListener('click', ev => { ev.preventDefault(); scrollTo({ top: start + (k / (LAST + HOME)) * span, behavior: still.matches ? 'auto' : 'smooth' }); }));
+  // Links into the old home page now live on the game's own page.
+  if (/^#(gameplay|screenshots|features|coming-soon)$/.test(location.hash)) location.replace('/coalstride/#play');
   new ResizeObserver(resize).observe(stage); resize();
   // Unpack every picture up front, so none of them holds up the scroll when it first shows.
   all('.art img').forEach(im => im.decode?.().catch(() => {}));

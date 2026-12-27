@@ -45,9 +45,10 @@ const ITEMS = [
   canvas.addEventListener('pointermove', e => { if (!drag) return; const by = e.clientX - drag.x; drag.x = e.clientX; if (Math.abs(e.clientX - drag.from) > 6) drag.moved = true; items[sel].spin += by * 0.011; items[sel].push = by * 0.25; wake(); });
   canvas.addEventListener('pointercancel', () => { drag = null; });
   canvas.addEventListener('pointerup', e => { const d = drag; drag = null; if (!d || d.moved) return; const side = (e.clientX / innerWidth - 0.5) * 2, hit = Math.abs(side) < 0.4 || open ? sel : sel + Math.sign(side); if (hit === sel) go(sel, !open); else if (items[hit]) go(hit); });
+  canvas.addEventListener('webglcontextlost', e => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => location.reload());
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(hall); calm.addEventListener('change', wake);
 
-  stage = window.Stage && Stage(canvas); if (stage) { table = stage.table(); shadow = stage.shadow(); } new ResizeObserver(measure).observe(hall); measure();
+  try { stage = window.Stage && Stage(canvas); } catch { stage = null; } if (stage) { table = stage.table(); shadow = stage.shadow(); } new ResizeObserver(measure).observe(hall); measure();
   const note = text => { $('.note')?.remove(); if (text) $('.names').after(el('p', text, { className: 'note' })); };
   if (!stage) return note('This browser cannot show the 3D figures. The cards still work.');
   // One model at a time, so loading never blocks the page for long.

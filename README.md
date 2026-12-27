@@ -2,13 +2,13 @@
 
 The Rivetumble studio website (renamed from Starwick Games 2026-12-12), served free by GitHub Pages at https://rivetumble.com/ (the old https://starwickgames.github.io/ links redirect to it).
 
-- `index.html`: the home page, a scroll story (an idea, its characters, testing, players, feedback, the next round), then "Our games". Google Play's "Website" field points here. Its files are in `site/`: `night.css` (shared by every page), `night.js` (the story only), the painted scenes, the rolling rivet and `share.jpg` (link previews).
+- `index.html`: the home page, a scroll story (an idea, its characters, testing, players, feedback, the next round), then "Our games". Google Play's "Website" field points here. Its files are in `site/`: `night.css` (shared by every page except the policy pages), `night.js` (the story only), the painted scenes, the rolling rivet and `share.jpg` (link previews).
 - `coalstride/index.html`: the game's page, a dark showroom with its own colours in `show.css`.
 - `characters/index.html`: the boss hall. `hall.js` holds the list of figures; each figure is one packed 3D file; `stage.js` draws them without a library.
 - `studio/index.html`: about the studio, and every contact link. `404.html`: shown for a missing page.
-- **Every page shares** the top bar, font, buttons and footer (`site/night.css`, `site/pages.css`). Only games that are public may appear here.
+- **Every page except the policy pages shares** the top bar, font, buttons and footer (`site/night.css`, `site/pages.css`). Only games that are public may appear here.
 - `shots/`, `art/`: 540×960 WebP copies of the store screenshots, the feature graphic, the home picture (`hero.webp`) and the town cut out of it (`town.webp`).
-- Font: Nunito, SIL Open Font License 1.1. The pictures and figures are Rivetumble's own.
+- Font: Nunito, SIL Open Font License 1.1 (`site/OFL.txt`). The pictures and figures are Rivetumble's own.
 - `coalstride/privacy.html`: the privacy policy of Coalstride: Frost Engine (redesigned and moved here 2026-12-16). Google Play's "Privacy policy" field and the game's Settings point here.
 - **One policy page per game:** `<game>/privacy.html`, styled by the shared `policy.css`. Copy Coalstride's page and change every fact to what that game really does.
 - `walker/privacy.html`: only forwards old links to the page above.

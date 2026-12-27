@@ -35,7 +35,7 @@ a { color: inherit } a:focus-visible { outline: 3px solid var(--gold); outline-o
 .idle .ball { animation: bob 1.6s ease-in-out infinite } @keyframes bob { 50% { translate: 0 -4px } }
 .shade { position: absolute; left: 10%; right: 10%; bottom: 4%; height: 22%; border-radius: 50%; background: radial-gradient(closest-side, rgb(70 24 0 / .7), transparent) }
 
-.words { position: absolute; left: 24px; right: 24px; top: 96px; text-align: center; will-change: transform, opacity; visibility: hidden; opacity: 0 } .words:nth-of-type(2) { visibility: visible; opacity: 1 }
+.words { position: absolute; left: 24px; right: 24px; top: 96px; text-align: center; will-change: transform, opacity; pointer-events: none; opacity: 0 } .words:nth-of-type(2) { opacity: 1 }
 h1, h2 { font-weight: 900; font-size: clamp(32px, 10vw, 44px); line-height: 1.08; letter-spacing: -.012em; text-wrap: balance } em { font-style: normal; color: var(--gold) }
 .words p { margin: 12px auto 0; color: var(--soft); max-width: 30ch; text-wrap: balance }
 .hint { position: absolute; left: 50%; top: 238px; width: 30px; margin-left: -15px; fill: none; stroke: var(--white); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.8s ease-in-out infinite } @keyframes nudge { 50% { translate: 0 6px } }
