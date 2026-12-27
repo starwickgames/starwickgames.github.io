@@ -9,7 +9,7 @@ a { color: inherit } a:focus-visible { outline: 3px solid var(--gold); outline-o
 .brand img { border-radius: 50%; border: 2px solid var(--gold) }
 .bar nav { display: flex; gap: 20px } .bar nav a { font-weight: 700; font-size: 16px; padding: 10px 0; text-underline-offset: 5px } .bar nav a[aria-current] { color: var(--gold) }
 
-.story { height: 860vh; position: relative } .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden }
+.story { height: 860vh; position: relative } .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden }
 .pane { position: absolute; inset: 0; overflow: hidden }
 .art { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity; transform-origin: 70% 70% } .art:first-child { opacity: 1 }
 .art > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
