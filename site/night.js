@@ -38,8 +38,9 @@
 
   function draw() {
     const s = Math.min(p, LAST), i = Math.min(LAST - 1, Math.floor(s)), e = smooth(s - i, 0.2, 0.8), here = Math.round(s), home = smooth(p, LAST + 0.12, LAST + HOME - 0.08);
+    // A fully clear scene is not painted until it shows, which froze phones for a moment, so its neighbours stay faintly on.
     // The next scene melts in on top while the camera moves gently into the one below.
-    arts.forEach((a, k) => { const o = k === i ? (e < 1 ? 1 : 0) : k === i + 1 ? e : 0; a.el.style.opacity = o; a.el.style.transform = `scale(${k === i ? 1 + e * 0.14 : 1})`; a.el.classList.toggle('here', k === here && Math.abs(s - k) < 0.3); });
+    arts.forEach((a, k) => { const o = k === i ? (e < 1 ? 1 : 0) : k === i + 1 ? e : 0; a.el.style.opacity = Math.max(o, Math.abs(k - s) < 1.6 ? 0.004 : 0); a.el.style.transform = `scale(${k === i ? 1 + e * 0.14 : 1})`; a.el.classList.toggle('here', k === here && Math.abs(s - k) < 0.3); });
     const A = rest(i), B = rest(i + 1), [x, y, size] = home > 0 ? onRoad(home) : A.map((v, k) => lerp(v, B[k], e)), turns = home > 0 ? home * 5 : e * 2, rolling = turns % 1 > 0.001;
     const f = Math.round((turns % 1) * 36) % 36;
     rivet.style.transform = `translate3d(${x}px,${y}px,0) scale(${size})`; rivet.classList.toggle('idle', !rolling);
