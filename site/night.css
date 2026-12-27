@@ -53,7 +53,7 @@ footer { border-top: 1px solid rgb(255 250 240 / .16); padding: 26px 22px 40px; 
 @media (min-aspect-ratio: 1/1) {
   .words { text-shadow: 0 2px 18px rgb(5 13 51 / .8) }
   .words { left: 6vw; right: auto; width: 33vw; top: 50%; text-align: left } h1, h2 { font-size: clamp(28px, 4vw, 72px) } .words p { margin-left: 0; font-size: clamp(15px, 1.6vw, 22px) }
-  .hint { left: 6vw; margin: 0; top: auto; bottom: 7vh } .rivet { width: 13vh; height: 13vh; margin: -11vh 0 0 -6.5vh } .stops { right: 10px; top: 50% }
+  .hint { left: 6vw; margin: 0; top: auto; bottom: 7vh; bottom: calc(100lvh - 100svh + 7vh) } .rivet { width: 13vh; height: 13vh; margin: -11vh 0 0 -6.5vh } .stops { right: 10px; top: 50% }
 }
 @media (min-width: 800px) { .bar { padding: 18px 6vw } .game { grid-template-columns: 1.5fr 1fr; align-items: center } }
 @media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important } }
