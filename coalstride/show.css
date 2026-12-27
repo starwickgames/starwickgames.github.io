@@ -1,0 +1,20 @@
+/* Coalstride's own colours: a dark showroom. Layout and footer come from night.css and pages.css. */
+:root { --night: #080608; --lamp: 255 176 84; --soft: #d9d0c6 }
+.bar { background: linear-gradient(rgb(8 6 8 / .9), rgb(8 6 8 / .55) 65%, transparent) }
+.room { position: relative; height: 100vh; height: 100svh; min-height: 560px; max-height: 1100px; overflow: hidden; isolation: isolate; contain: paint } .room > * { position: absolute }
+/* Light tubes: a bright core with its glow painted into the same strip, so switching on is only opacity and scale. */
+.lights { inset: 0; z-index: -1 } .lights i { position: absolute; display: block; animation: on-x .9s cubic-bezier(.2, .8, .2, 1) backwards }
+.lights .floor { left: 0; right: 0; bottom: 14%; height: 170px; background: linear-gradient(90deg, transparent, rgb(var(--lamp)) 22% 78%, transparent) 50% 50%/100% 2px no-repeat, radial-gradient(50% 50% at 50% 50%, rgb(var(--lamp) / .42), transparent) }
+.lights .top { left: 18%; right: 18%; top: 11%; height: 120px; background: linear-gradient(90deg, transparent, rgb(var(--lamp)) 30% 70%, transparent) 50% 50%/100% 2px no-repeat, radial-gradient(50% 50% at 50% 50%, rgb(var(--lamp) / .2), transparent); animation-delay: .6s }
+.lights .l, .lights .r { top: 6%; height: 80%; width: 150px; background: linear-gradient(180deg, transparent, rgb(var(--lamp)) 25% 80%, transparent) 50% 50%/2px 100% no-repeat, radial-gradient(50% 50% at 50% 50%, rgb(var(--lamp) / .28), transparent); animation-name: on-y } .lights .l { left: 15%; rotate: 14deg; animation-delay: .25s } .lights .r { right: 15%; rotate: -14deg; animation-delay: .4s }
+@keyframes on-x { from { opacity: 0; transform: scaleX(.1) } } @keyframes on-y { from { opacity: 0; transform: scaleY(.1) } }
+.town { left: 50%; bottom: 25%; height: 68%; width: auto; translate: -50% 0; animation: lit 1.2s .3s backwards } @keyframes lit { from { opacity: .12 } }
+.room h1 { left: 0; right: 0; bottom: 21%; text-align: center; font-weight: 1000; font-size: 17.4vw; line-height: .74; letter-spacing: -.045em; text-transform: uppercase; text-shadow: 0 0 50px rgb(8 6 8 / .8); animation: rise-in .9s .25s cubic-bezier(.2, .8, .2, 1) backwards } @keyframes rise-in { from { opacity: 0; transform: translateY(30%) } }
+.room h1 em { display: block; font-size: .16em; line-height: 1.2; letter-spacing: .22em; margin: .5em -.22em 0 0 }
+.pitch { left: 6vw; right: 6vw; bottom: 4vh; display: flex; justify-content: space-between; align-items: end; gap: 24px } .pitch p { max-width: 52ch }
+.bosses { display: grid; gap: 22px } .bosses p { color: var(--soft); max-width: 46ch; margin-bottom: 20px }
+@media (min-aspect-ratio: 1/1) { .room h1 { font-size: min(17.4vw, 36vh) } .pitch .btns { flex-wrap: nowrap } }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .town { height: auto; width: min(98vw, 58vh); bottom: 42% } .room h1 { bottom: 36% } .room h1 em { font-size: .2em } .pitch { display: block; left: 22px; right: 22px; bottom: 26px } .pitch .btns { margin-top: 18px }
+  .lights .floor { bottom: 32% } .lights .l { left: -14% } .lights .r { right: -14% }
+}

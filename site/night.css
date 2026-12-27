@@ -57,3 +57,4 @@ footer { border-top: 1px solid rgb(255 250 240 / .16); padding: 26px 22px 40px; 
 }
 @media (min-width: 800px) { .bar { padding: 18px 6vw } .game { grid-template-columns: 1.5fr 1fr; align-items: center } }
 @media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important } }
+@media (max-width: 479px) { .roomy { display: none } }
