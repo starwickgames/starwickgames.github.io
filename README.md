@@ -12,6 +12,7 @@ The Rivetumble studio website (renamed from Starwick Games 2026-12-12), served f
 - Font: Nunito, SIL Open Font License 1.1 (`site/OFL.txt`). The pictures and figures are Rivetumble's own.
 - `coalstride/privacy.html`: the privacy policy of Coalstride: Frost Engine (redesigned and moved here 2026-12-16). Google Play's "Privacy policy" field and the game's Settings point here.
 - **One policy page per game:** `<game>/privacy.html`, styled by the shared `policy.css`. Copy Coalstride's page and change every fact to what that game really does.
+- `wobblewake/privacy.html`: the privacy policy of Wobblewake (published 2026-12-31). The game has no other page here until it is public.
 - `walker/privacy.html`: only forwards old links to the page above.
 - `walker/remote-data.json`: Walker's live balance numbers, downloaded by the game at start (`REMOTE_DATA_URL` in the walker repo's `src/ui/remote.ts`). Edit, commit and push to change them; GitHub Pages may take up to about 10 minutes to serve the new file. A broken file is ignored by the game, which keeps its built-in numbers.
 - `app-ads.txt`: one line for the studio AdMob account, `google.com, pub-2757449067759219, DIRECT, f08c47fec0942fa0`. It must be served at https://rivetumble.com/app-ads.txt, and the same domain must be the Website in every game's Play listing.
