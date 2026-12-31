@@ -12,14 +12,14 @@ const ITEMS = [
     const longest = Math.max(...it.name.split(' ').map(w => w.length)), big = el('b', it.name); big.style.setProperty('--size', `min(${(118 / it.name.length).toFixed(1)}vw, 30vh)`); big.style.setProperty('--tall', `${(122 / longest).toFixed(1)}vw`); $('.names').append(big);
     const pick = el('button', it.name, { type: 'button', onclick: () => go(i) }); $('.picks').append(pick); return { ...it, big, pick, spin: 0, push: 0 };
   });
-  let sel = 0, open = false, cam = 0, zoom = 0, seen = true, id = 0, before = 0, wide = 1, drag = null, stage = null, table, shadow;
+  let bring = () => {}, sel = 0, open = false, cam = 0, zoom = 0, seen = true, id = 0, before = 0, wide = 1, drag = null, stage = null, table, shadow;
 
   function go(i, show = open) {
     sel = (i + items.length) % items.length; open = show; const it = items[sel];
     items.forEach((o, n) => { o.big.className = n === sel ? 'on' : n < sel ? 'gone' : ''; o.pick.setAttribute('aria-pressed', n === sel); });
     $('.plate h1').textContent = it.name; $('.plate p').textContent = `${it.line}.`; $('.card h2').textContent = it.name; $('.say').textContent = it.say;
     $('dl').replaceChildren(...Object.entries(it.facts).map(([k, v]) => { const d = el('div', ''); d.append(el('dt', k), el('dd', v)); return d; }));
-    hall.classList.toggle('open', open); card.inert = !open; knob.style.transform = `translate3d(${((sel + 0.5) / items.length * wide).toFixed(1)}px,0,0)`; wake();
+    hall.classList.toggle('open', open); card.inert = !open; knob.style.transform = `translate3d(${((sel + 0.5) / items.length * wide).toFixed(1)}px,0,0)`; bring(); wake();
   }
   const measure = () => { wide = track.clientWidth; const w = hall.clientWidth, h = hall.clientHeight; stage?.resize(w, h, w < 761 ? 1.75 : 1.5); hall.tall = w < 761 || w <= h; go(sel); }; // the only place sizes are read
 
@@ -51,9 +51,15 @@ const ITEMS = [
   try { stage = window.Stage && Stage(canvas); } catch { stage = null; } if (stage) { table = stage.table(); shadow = stage.shadow(); } new ResizeObserver(measure).observe(hall); measure();
   const note = text => { $('.note')?.remove(); if (text) $('.names').after(el('p', text, { className: 'note' })); };
   if (!stage) return note('This browser cannot show the 3D figures. The cards still work.');
-  // One model at a time, so loading never blocks the page for long.
-  note('Rolling them out…');
+  // A boss loads only when asked for: the chosen one, and on wide screens the two beside it, which are in view.
+  // One at a time, so loading never blocks the page for long.
   const fetchModel = name => new Promise((ok, no) => document.head.append(el('script', '', { src: `/characters/${name}.js`, onload: ok, onerror: no })));
-  for (const it of items) try { await fetchModel(it.model); it.mesh = await stage.model(MODELS[it.model], { size: 1.5 }); delete MODELS[it.model]; if (it === items[0]) note(''); wake(); await new Promise(r => setTimeout(r, 30)); } catch { note('Some figures did not load. The cards still work.'); }
-  document.documentElement.dataset.ready = 1;
+  let queue = Promise.resolve();
+  const load = it => { it.coming ||= queue = queue.then(async () => {
+    try { await fetchModel(it.model); it.mesh = await stage.model(MODELS[it.model], { size: 1.5 }); delete MODELS[it.model]; if (items[sel].mesh) note(''); wake(); await new Promise(r => setTimeout(r, 30)); }
+    catch { it.coming = null; note('Some figures did not load. The cards still work.'); }
+    document.documentElement.dataset.ready = 1;
+  }); };
+  bring = () => { note(items[sel].mesh ? '' : 'Rolling them out…'); (hall.tall ? [0] : [0, 1, -1]).forEach(d => items[sel + d] && load(items[sel + d])); };
+  bring();
 })();

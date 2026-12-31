@@ -21,6 +21,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)'), root = document.documentElement, story = $('.story'), stage = $('.stage'), rivet = $('.rivet'), ball = $('.ball'), hint = $('.hint');
   const words = all('.words'), jumps = all('.stops a'), arts = all('.art').map(el => ({ el, ...SCENES[el.dataset.name] })), LAST = arts.length - 1, HOME = 1.2;
   let W = 0, H = 0, wide = false, start = 0, span = 1, p = -1, drawn = -1, last = 0, shown = -1;
+  const low = root.classList.contains('low');
 
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; wide = W > H; root.classList.toggle('wide', wide);
@@ -38,6 +39,8 @@
 
   function draw() {
     const s = Math.min(p, LAST), i = Math.min(LAST - 1, Math.floor(s)), e = smooth(s - i, 0.2, 0.8), here = Math.round(s), home = smooth(p, LAST + 0.12, LAST + HOME - 0.08);
+    // Weak phones hold only this scene and its neighbours.
+    if (low) arts.forEach((a, k) => { a.el.style.display = Math.abs(k - here) > 1 ? 'none' : ''; });
     // A fully clear scene is not painted until it shows, which froze phones for a moment, so every scene stays faintly on.
     // The next scene melts in on top while the camera moves gently into the one below.
     arts.forEach((a, k) => { const o = k === i ? (e < 1 ? 1 : 0) : k === i + 1 ? e : 0; a.el.style.opacity = Math.max(o, 0.004); a.el.style.transform = `scale(${k === i ? 1 + e * 0.14 : 1})`; a.el.classList.toggle('here', k === here && Math.abs(s - k) < 0.3); });
@@ -61,7 +64,10 @@
   // Links into the old home page now live on the game's own page.
   if (/^#(gameplay|screenshots|features|coming-soon)$/.test(location.hash)) location.replace('/coalstride/#play');
   new ResizeObserver(resize).observe(stage); resize();
-  // Unpack every picture up front, so none of them holds up the scroll when it first shows.
-  all('.art img').forEach(im => im.decode?.().catch(() => {}));
+  // The first scene loads alone. Then the other pictures come and are unpacked, so none of them holds up the scroll when it first shows.
+  $('.art img').decode().catch(() => {}).then(() => {
+    root.classList.add('full');
+    all('.art img[data-src]').forEach(im => { im.src = `/site/scenes/${im.dataset.src}${window.SIZE}.webp`; im.decode().catch(() => {}); });
+  });
   requestAnimationFrame(tick);
 })();

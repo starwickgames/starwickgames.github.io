@@ -32,7 +32,8 @@ a { color: inherit } a:focus-visible { outline: 3px solid var(--gold); outline-o
 .here .heart { animation: rise 4.2s ease-out infinite } .here .heart:nth-of-type(2) { left: 87%; animation-delay: 1.4s } .here .heart:nth-of-type(3) { left: 77%; animation-delay: 2.8s }
 @keyframes rise { 12% { opacity: 1 } 70% { opacity: .9 } 100% { opacity: 0; transform: translateY(-420%) rotate(14deg) } }
 .rivet { position: absolute; left: 0; top: 0; width: 84px; height: 84px; margin: -72px 0 0 -42px; will-change: transform }
-.ball { position: absolute; inset: 0; background: url(rivet.webp) 0 0 / 600% 600% }
+.ball { position: absolute; inset: 0; background: 0 0 / 600% 600% }
+.full .ball { background-image: url(rivet.webp) } .full.low .ball { background-image: url(rivet-s.webp) }
 .idle .ball { animation: bob 1.6s ease-in-out infinite } @keyframes bob { 50% { translate: 0 -4px } }
 .shade { position: absolute; left: 10%; right: 10%; bottom: 4%; height: 22%; border-radius: 50%; background: radial-gradient(closest-side, rgb(70 24 0 / .7), transparent) }
 

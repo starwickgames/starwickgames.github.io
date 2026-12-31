@@ -9,22 +9,27 @@
 <meta property="og:image" content="https://rivetumble.com/site/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050d33"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/favicon.jpg">
 <link rel="preload" as="font" type="font/woff2" href="/site/nunito.woff2" crossorigin>
+<script>
+// Phones with 3 GB of memory or less get smaller pictures (add ?low to the address to try it).
+if ((navigator.deviceMemory || 8) <= 3 || /[?&]low\b/.test(location.search)) document.documentElement.classList.add('low');
+window.SIZE = document.documentElement.classList.contains('low') ? '-s' : '';
+document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href: '/site/scenes/idea' + SIZE + '.webp', fetchPriority: 'high' }));
+</script>
 <link rel="stylesheet" href="/site/night.css">
-<link rel="preload" as="image" href="/site/scenes/idea.webp">
 <noscript><style>.words { position: static; opacity: 1; width: auto; transform: none; translate: none; padding: 88px 22px 40px } .stage { position: static; height: auto } .story { height: auto } .pane, .stops, .hint { display: none }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#games">Skip the story and see our games</a>
-<header class="bar"><a class="brand" href="#top"><img src="/favicon.jpg" alt="" width="40" height="40">Rivetumble</a><nav aria-label="Main"><a href="#games">Games</a><a class="roomy" href="/characters/">Characters</a><a href="/studio/">Studio</a></nav></header>
+<header class="bar"><a class="brand" href="#top"><img src="/site/logo.webp" alt="" width="40" height="40">Rivetumble</a><nav aria-label="Main"><a href="#games">Games</a><a class="roomy" href="/characters/">Characters</a><a href="/studio/">Studio</a></nav></header>
 <main id="top">
 <section class="story" aria-label="How a game is made">
   <div class="stage">
     <div class="pane" aria-hidden="true">
-      <div class="art" data-name="idea"><img src="/site/scenes/idea.webp" alt=""><i class="glow lamp"></i></div>
-      <div class="art" data-name="cast"><img src="/site/scenes/cast.webp" alt=""><img class="part paper" src="/site/scenes/cast-part.webp" alt=""><i class="spark" style="left:79%;top:30%"></i><i class="spark" style="left:93%;top:36%"></i><i class="spark" style="left:80%;top:60%"></i><i class="spark" style="left:93%;top:64%"></i></div>
-      <div class="art" data-name="bug"><img src="/site/scenes/bug.webp" alt=""><img class="part shake" src="/site/scenes/bug-part.webp" alt=""></div>
-      <div class="art" data-name="play"><img src="/site/scenes/play.webp" alt=""><i class="glow screen"></i><b class="heart"></b><b class="heart"></b><b class="heart"></b></div>
-      <div class="art" data-name="loop"><img src="/site/scenes/loop.webp" alt=""><i class="glow home"></i></div>
+      <div class="art" data-name="idea"><img alt=""><script>document.currentScript.previousElementSibling.src = '/site/scenes/idea' + SIZE + '.webp';</script><i class="glow lamp"></i></div>
+      <div class="art" data-name="cast"><img data-src="cast" alt=""><img class="part paper" data-src="cast-part" alt=""><i class="spark" style="left:79%;top:30%"></i><i class="spark" style="left:93%;top:36%"></i><i class="spark" style="left:80%;top:60%"></i><i class="spark" style="left:93%;top:64%"></i></div>
+      <div class="art" data-name="bug"><img data-src="bug" alt=""><img class="part shake" data-src="bug-part" alt=""></div>
+      <div class="art" data-name="play"><img data-src="play" alt=""><i class="glow screen"></i><b class="heart"></b><b class="heart"></b><b class="heart"></b></div>
+      <div class="art" data-name="loop"><img data-src="loop" alt=""><i class="glow home"></i></div>
       <div class="shadow"></div>
       <div class="rivet"><i class="shade"></i><i class="ball"></i></div>
     </div>
