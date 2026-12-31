@@ -22,6 +22,12 @@
   const words = all('.words'), jumps = all('.stops a'), arts = all('.art').map(el => ({ el, ...SCENES[el.dataset.name] })), LAST = arts.length - 1, HOME = 1.2;
   let W = 0, H = 0, wide = false, start = 0, span = 1, p = -1, drawn = -1, last = 0, shown = -1;
   const low = root.classList.contains('low');
+  let ready = false; // the first scene is in, so others may load
+  // Gives a scene its pictures, unpacked ahead of showing, or takes them away so the phone can free them.
+  const hold = (el, near) => el.querySelectorAll('img').forEach(im => {
+    if (!near) return im.removeAttribute('src');
+    if (!im.getAttribute('src')) { im.src = `/site/scenes/${im.dataset.src}${window.SIZE}.webp`; im.decode().catch(() => {}); }
+  });
 
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; wide = W > H; root.classList.toggle('wide', wide);
@@ -39,8 +45,6 @@
 
   function draw() {
     const s = Math.min(p, LAST), i = Math.min(LAST - 1, Math.floor(s)), e = smooth(s - i, 0.2, 0.8), here = Math.round(s), home = smooth(p, LAST + 0.12, LAST + HOME - 0.08);
-    // Weak phones hold only this scene and its neighbours.
-    if (low) arts.forEach((a, k) => { a.el.style.display = Math.abs(k - here) > 1 ? 'none' : ''; });
     // A fully clear scene is not painted until it shows, which froze phones for a moment, so every scene stays faintly on.
     // The next scene melts in on top while the camera moves gently into the one below.
     arts.forEach((a, k) => { const o = k === i ? (e < 1 ? 1 : 0) : k === i + 1 ? e : 0; a.el.style.opacity = Math.max(o, 0.004); a.el.style.transform = `scale(${k === i ? 1 + e * 0.14 : 1})`; a.el.classList.toggle('here', k === here && Math.abs(s - k) < 0.3); });
@@ -50,7 +54,11 @@
     ball.style.transform = rolling ? `translateY(${-Math.abs(Math.sin(turns * Math.PI)) * 26}px)` : ''; ball.style.backgroundPosition = `${(f % 6) * 20}% ${Math.floor(f / 6) * 20}%`;
     words.forEach((w, k) => { const o = k === LAST ? smooth(s, k - 0.3, k - 0.12) : clamp((0.34 - Math.abs(s - k)) / 0.12); w.style.opacity = o; w.style.transform = `translateY(${wide ? -50 : 0}%) translateY(${(k - s) * 40}px)`; });
     hint.style.opacity = clamp(1 - p * 6);
-    if (here !== shown) { shown = here; jumps.forEach((a, k) => k === here ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')); }
+    if (here !== shown) {
+      shown = here;
+      // Weak phones hold only this scene and its neighbours.
+      if (low && ready) arts.forEach((a, k) => { const near = Math.abs(k - here) <= 1; a.el.style.display = near ? '' : 'none'; hold(a.el, near); });
+      jumps.forEach((a, k) => k === here ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')); }
   }
   function tick(ms) {
     requestAnimationFrame(tick);
@@ -64,10 +72,10 @@
   // Links into the old home page now live on the game's own page.
   if (/^#(gameplay|screenshots|features|coming-soon)$/.test(location.hash)) location.replace('/coalstride/#play');
   new ResizeObserver(resize).observe(stage); resize();
-  // The first scene loads alone. Then the other pictures come and are unpacked, so none of them holds up the scroll when it first shows.
+  // The first scene loads alone. Then come the others (weak phones: only the neighbour), so none holds up the scroll when it first shows.
   $('.art img').decode().catch(() => {}).then(() => {
-    root.classList.add('full');
-    all('.art img[data-src]').forEach(im => { im.src = `/site/scenes/${im.dataset.src}${window.SIZE}.webp`; im.decode().catch(() => {}); });
+    root.classList.add('full'); ready = true;
+    if (low) { shown = drawn = -1; } else arts.forEach(a => hold(a.el, true));
   });
   requestAnimationFrame(tick);
 })();
