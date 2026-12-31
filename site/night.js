@@ -61,7 +61,11 @@
   // Links into the old home page now live on the game's own page.
   if (/^#(gameplay|screenshots|features|coming-soon)$/.test(location.hash)) location.replace('/coalstride/#play');
   new ResizeObserver(resize).observe(stage); resize();
-  // Unpack every picture up front, so none of them holds up the scroll when it first shows.
-  all('.art img').forEach(im => im.decode?.().catch(() => {}));
+  // The first scene loads alone. Then the others come and are unpacked, so none holds up the scroll when it first shows.
+  // All stay held: unloading or hiding far ones froze the scroll on a real phone.
+  $('.art img').decode().catch(() => {}).then(() => {
+    root.classList.add('full');
+    all('.art img:not([src])').forEach(im => { im.src = `/site/scenes/${im.dataset.src}${window.SIZE}.webp`; im.decode().catch(() => {}); });
+  });
   requestAnimationFrame(tick);
 })();
